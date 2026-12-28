@@ -1,0 +1,21 @@
+# Envoyé dans la branche « livraison » du dépôt PUBLIC par envoyer.sh. Transforme l'APK reçu en release.
+name: Publier
+
+on:
+  push:
+    branches: [livraison]
+
+concurrency:
+  group: publication
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Créer la release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash livraison/publier.sh
